@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Speech to Text</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+body{
+    margin:0;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#6366f1,#9333ea);
+}
+
+.card{
+    background:#fff;
+    width:360px;
+    padding:30px 25px;
+    border-radius:18px;
+    box-shadow:0 20px 40px rgba(0,0,0,.25);
+    text-align:center;
+    animation:pop .5s ease;
+}
+
+@keyframes pop{
+    from{transform:scale(.9);opacity:0}
+    to{transform:scale(1);opacity:1}
+}
+
+h1{
+    margin:10px 0;
+    font-size:22px;
+}
+
+p{
+    font-size:14px;
+    color:#666;
+}
+
+button{
+    width:100%;
+    padding:14px;
+    margin-top:15px;
+    border:none;
+    border-radius:12px;
+    font-size:16px;
+    cursor:pointer;
+    background:#4f46e5;
+    color:#fff;
+    transition:.3s;
+}
+
+button:hover{
+    background:#4338ca;
+}
+
+button.recording{
+    background:#dc2626;
+}
+
+#result{
+    margin-top:18px;
+    padding:12px;
+    min-height:50px;
+    border-radius:10px;
+    background:#f3f4f6;
+    font-size:15px;
+    text-align:left;
+}
+
+.status{
+    font-size:13px;
+    margin-top:10px;
+    color:#16a34a;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>🎙 AI Speech to Text</h1>
+    <p>Tap the button and speak clearly</p>
+
+    <button id="record-btn">Start Recording</button>
+
+    <div class="status" id="status"></div>
+    <div id="result">Recognized text will appear here…</div>
+</div>
+
+<script>
+if (!navigator.mediaDevices || !window.AudioContext) {
+    alert("Your browser does not support audio capture.");
+}
+
+const recordBtn = document.getElementById('record-btn');
+const resultDiv = document.getElementById('result');
+const statusDiv = document.getElementById('status');
+
+let mediaRecorder;
+let audioChunks = [];
+
+recordBtn.addEventListener('click', async () => {
+
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    mediaRecorder = new MediaRecorder(stream);
+    audioChunks = [];
+
+    mediaRecorder.ondataavailable = e => audioChunks.push(e.data);
+
+    mediaRecorder.onstop = async () => {
+        statusDiv.innerText = "⏳ Processing...";
+        const audioBlob = new Blob(audioChunks, { type: 'audio/wav' });
+        const audioFile = new File([audioBlob], 'audio.wav', { type: 'audio/wav' });
+
+        const formData = new FormData();
+        formData.append('audio', audioFile);
+
+        const response = await fetch('/speech-to-text', {
+            method: 'POST',
+            body: formData
+        });
+
+        const data = await response.json();
+        statusDiv.innerText = "";
+
+        if (data.text){
+            resultDiv.innerText = data.text;
+        } else {
+            resultDiv.innerText = "❌ Error: " + data.error;
+        }
+    };
+
+    mediaRecorder.start();
+    recordBtn.innerText = "Stop Recording";
+    recordBtn.classList.add("recording");
+    statusDiv.innerText = "🎧 Listening...";
+
+    recordBtn.onclick = () => {
+        mediaRecorder.stop();
+        recordBtn.innerText = "Start Recording";
+        recordBtn.classList.remove("recording");
+    };
+});
+</script>
+
+</body>
+</html>

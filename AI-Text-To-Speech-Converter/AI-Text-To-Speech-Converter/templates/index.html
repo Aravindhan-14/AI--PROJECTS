@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Text to Speech</title>
+
+<style>
+body{
+    margin:0;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#4f46e5,#9333ea);
+    font-family:Arial, sans-serif;
+}
+
+.card{
+    background:#fff;
+    width:380px;
+    padding:25px;
+    border-radius:16px;
+    text-align:center;
+    box-shadow:0 20px 40px rgba(0,0,0,.25);
+}
+
+h2{margin-bottom:10px}
+
+textarea{
+    width:100%;
+    height:120px;
+    padding:12px;
+    border-radius:10px;
+    border:1px solid #ccc;
+    resize:none;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    margin-top:12px;
+    background:#4f46e5;
+    color:white;
+    border:none;
+    border-radius:10px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{background:#4338ca}
+
+audio{
+    width:100%;
+    margin-top:15px;
+    display:none;
+}
+
+.status{
+    margin-top:8px;
+    font-size:13px;
+    color:#16a34a;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2>🔊 AI Text to Speech</h2>
+    <textarea id="text" placeholder="Type your text here..."></textarea>
+
+    <button id="convertBtn">Convert to Speech</button>
+
+    <div class="status" id="status"></div>
+    <audio id="audio" controls></audio>
+</div>
+
+<script>
+const btn = document.getElementById("convertBtn");
+const textBox = document.getElementById("text");
+const audio = document.getElementById("audio");
+const statusDiv = document.getElementById("status");
+
+btn.onclick = async () => {
+    const text = textBox.value.trim();
+    if(!text){
+        alert("Enter some text");
+        return;
+    }
+
+    statusDiv.innerText = "⏳ Converting...";
+    btn.disabled = true;
+
+    const res = await fetch("/text-to-speech",{
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({text})
+    });
+
+    const data = await res.json();
+    btn.disabled = false;
+    statusDiv.innerText = "";
+
+    if(data.audio){
+        audio.src = data.audio;
+        audio.style.display = "block";
+        audio.play();
+    }else{
+        alert("Error converting text");
+    }
+};
+</script>
+
+</body>
+</html>

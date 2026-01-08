@@ -1,0 +1,32 @@
+1
+00:00:00,000 --> 00:00:02,240
+Excuse me, can you help me?
+
+2
+00:00:02,240 --> 00:00:04,440
+Sure. What do you need?
+
+3
+00:00:04,440 --> 00:00:06,160
+I want to find the bank.
+
+4
+00:00:06,160 --> 00:00:08,400
+The bank? It's not far.
+
+5
+00:00:08,400 --> 00:00:09,800
+Where exactly is it?
+
+6
+00:00:09,800 --> 00:00:12,120
+Go straight, then turn left.
+
+7
+00:00:12,120 --> 00:00:14,560
+You will see it next to the shop.
+
+8
+00:00:14,560 --> 00:00:15,800
+Thank you very much.
+

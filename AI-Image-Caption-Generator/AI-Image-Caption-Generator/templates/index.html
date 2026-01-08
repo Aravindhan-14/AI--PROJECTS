@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>AI Image Caption Generator</title>
+<style>
+body{
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(120deg,#4f46e5,#9333ea);
+  font-family:Arial;
+}
+
+.card{
+  background:#fff;
+  padding:25px;
+  width:380px;
+  border-radius:16px;
+  text-align:center;
+  box-shadow:0 20px 40px rgba(0,0,0,.2);
+}
+
+h2{margin:10px 0}
+
+input[type=file]{display:none}
+
+label{
+  display:block;
+  padding:15px;
+  border:2px dashed #ccc;
+  border-radius:12px;
+  cursor:pointer;
+  margin:15px 0;
+}
+
+button{
+  width:100%;
+  padding:12px;
+  background:#4f46e5;
+  color:white;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+}
+
+.caption{
+  margin-top:15px;
+  padding:12px;
+  background:#f4f4ff;
+  border-radius:10px;
+}
+</style>
+</head>
+
+<body>
+<div class="card">
+  <h2>🖼️ AI Image Caption Generator</h2>
+
+  <form method="POST" enctype="multipart/form-data">
+    <label>
+      Click to upload image
+      <input type="file" name="image" id="imageInput" required>
+    </label>
+
+    <!-- 🔹 IMAGE PREVIEW (NEW – OLD CONTENT CHANGE ILLAI) -->
+    <img id="preview"
+         src=""
+         style="display:none;width:100%;margin-top:15px;border-radius:12px;" />
+
+    <button type="submit">Generate Caption</button>
+  </form>
+
+  {% if caption %}
+  <div class="caption">
+    <b>Caption:</b><br>{{ caption }}
+  </div>
+  {% endif %}
+</div>
+
+<!-- 🔹 IMAGE PREVIEW SCRIPT (NEW) -->
+<script>
+const imageInput = document.getElementById("imageInput");
+const preview = document.getElementById("preview");
+
+imageInput.addEventListener("change", function () {
+    const file = this.files[0];
+    if (file) {
+        const reader = new FileReader();
+        reader.onload = function () {
+            preview.src = reader.result;
+            preview.style.display = "block";
+        };
+        reader.readAsDataURL(file);
+    }
+});
+</script>
+
+</body>
+</html>

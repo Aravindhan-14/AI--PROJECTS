@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AI Speech To Text Transcriber</title>
+<style>
+body{
+  margin:0;min-height:100vh;display:flex;justify-content:center;align-items:center;
+  background:linear-gradient(120deg,#4f46e5,#9333ea);font-family:Arial
+}
+.card{
+  width:380px;background:#fff;padding:25px;border-radius:16px;text-align:center;
+  box-shadow:0 20px 40px rgba(0,0,0,.2)
+}
+h2{margin:10px 0}
+input,select,button{
+  width:100%;padding:12px;margin:10px 0;border-radius:10px
+}
+button{
+  border:none;background:#4f46e5;color:#fff;cursor:pointer
+}
+</style>
+</head>
+<body>
+<div class="card">
+  <h2>🎙️ AI Speech-to-Text</h2>
+  <form action="/transcribe" method="POST" enctype="multipart/form-data">
+    <input type="file" name="audio" accept="audio/*,video/*" required>
+    <select name="language">
+      <option value="ta">Tamil</option>
+      <option value="en">English</option>
+      <option value="auto">Auto Detect</option>
+    </select>
+    <button type="submit">Transcribe</button>
+  </form>
+</div>
+</body>
+</html>
